@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVN Kompres Foto - Kecilkan Ukuran Foto Online Gratis</title>
+<meta name="description" content="Kompres foto JPG dan PNG online gratis. Kecilkan ukuran foto untuk upload berkas lamaran, CPNS, dan formulir. Foto diproses di HP kamu, tidak diupload ke server.">
+<meta property="og:title" content="KVN Kompres Foto">
+<meta property="og:description" content="Kecilkan ukuran foto online gratis, cepat, tanpa upload ke server.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗜️</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0f0f14;color:#eee;min-height:100vh}
+header{position:sticky;top:0;background:#14141c;border-bottom:1px solid #22222e;padding:14px 18px;z-index:10}
+.logo{font-size:24px;font-weight:800}.logo span{color:#ff5a4e}
+main{max-width:760px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:30px;line-height:1.25;text-align:center}
+.sub{text-align:center;opacity:.75;margin:10px 0 24px}
+.kartu{background:#17171f;border:1px solid #262633;border-radius:16px;padding:20px}
+#drop{border:2px dashed #3a3a4d;border-radius:14px;padding:36px 16px;text-align:center;cursor:pointer}
+#drop:hover,#drop.aktif{border-color:#ff5a4e;background:#1c1c26}
+#drop .besar{font-size:44px}
+#drop p{margin-top:8px;opacity:.8}
+label{display:block;margin:18px 0 8px;font-weight:600}
+select,input[type=range]{width:100%;padding:12px;border-radius:10px;border:1px solid #333344;background:#101018;color:#eee;font-size:16px}
+input[type=range]{padding:0}
+.tombol{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:12px;background:#ff5a4e;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.tombol:disabled{opacity:.45;cursor:not-allowed}
+#hasil{display:none;margin-top:22px;text-align:center}
+#hasil img{max-width:100%;max-height:380px;border-radius:12px}
+.ukuran{display:flex;gap:12px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.ukuran div{background:#101018;border:1px solid #262633;border-radius:10px;padding:10px 16px}
+.ukuran b{display:block;font-size:19px}
+.ukuran span{opacity:.65;font-size:13px}
+#unduh{background:#22b573}
+.fitur{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:26px}
+.fitur div{background:#17171f;border:1px solid #262633;border-radius:14px;padding:16px}
+.fitur h3{margin-bottom:6px}
+.fitur p{opacity:.75;font-size:14px;line-height:1.5}
+footer{text-align:center;padding:26px;opacity:.55;font-size:13px;border-top:1px solid #22222e}
+.iklan{text-align:center;margin:16px 0;min-height:0}
+</style>
+</head>
+<body>
+<header><div class="logo">KVN <span>Kompres Foto</span></div></header>
+<main>
+<h1>Kecilkan Ukuran Foto Online Gratis</h1>
+<p class="sub">Buat upload berkas lamaran, CPNS, dan formulir. Foto diproses langsung di HP kamu, tidak diupload ke server.</p>
+<div class="iklan" id="iklan-atas"></div>
+<div class="kartu">
+  <div id="drop">
+    <div class="besar">🖼️</div>
+    <p><b>Ketuk untuk pilih foto</b><br>atau seret foto ke sini (JPG / PNG / WebP)</p>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+  <label for="target">Target ukuran</label>
+  <select id="target">
+    <option value="0">Kompres biasa (kualitas bagus)</option>
+    <option value="100">Di bawah 100 KB</option>
+    <option value="200" selected>Di bawah 200 KB</option>
+    <option value="300">Di bawah 300 KB</option>
+    <option value="500">Di bawah 500 KB</option>
+    <option value="1000">Di bawah 1 MB</option>
+  </select>
+  <label for="lebar">Lebar maksimum foto</label>
+  <select id="lebar">
+    <option value="0">Ukuran asli</option>
+    <option value="1920">1920 px</option>
+    <option value="1280" selected>1280 px</option>
+    <option value="800">800 px</option>
+    <option value="600">600 px</option>
+  </select>
+  <button class="tombol" id="proses" disabled>Kompres Foto</button>
+  <div id="hasil">
+    <img id="pratinjau" alt="Hasil kompres foto">
+    <div class="ukuran">
+      <div><span>Sebelum</span><b id="sebelum">-</b></div>
+      <div><span>Sesudah</span><b id="sesudah">-</b></div>
+      <div><span>Hemat</span><b id="hemat">-</b></div>
+    </div>
+    <button class="tombol" id="unduh">⬇ Download Hasil</button>
+  </div>
+</div>
+<div class="iklan" id="iklan-bawah"></div>
+<div class="fitur">
+  <div><h3>🔒 Aman</h3><p>Foto tidak diupload ke server. Semua proses berjalan di browser HP atau komputer kamu.</p></div>
+  <div><h3>🎯 Sesuai Target</h3><p>Pilih target di bawah 100 KB sampai 1 MB, cocok untuk syarat upload berkas.</p></div>
+  <div><h3>⚡ Cepat &amp; Gratis</h3><p>Tanpa daftar, tanpa batas. Pilih foto, kompres, download.</p></div>
+</div>
+</main>
+<footer>KVN Kompres Foto - Kecilkan Ukuran Foto Online Gratis</footer>
+<script src="iklan.js"></script>
+<script>
+function pasangIklan(id,kode){
+  if(!kode)return;
+  const el=document.getElementById(id);el.innerHTML=kode;
+  el.querySelectorAll('script').forEach(s=>{
+    const n=document.createElement('script');
+    [...s.attributes].forEach(a=>n.setAttribute(a.name,a.value));
+    n.textContent=s.textContent;s.replaceWith(n);});
+}
+if(window.IKLAN){
+  pasangIklan('iklan-atas',IKLAN.atas);
+  pasangIklan('iklan-bawah',IKLAN.bawah);
+  if(IKLAN.popunder)pasangIklan('iklan-bawah',IKLAN.popunder);
+}
+const drop=document.getElementById('drop'),file=document.getElementById('file'),
+      proses=document.getElementById('proses'),hasil=document.getElementById('hasil');
+let berkas=null,blobHasil=null,namaHasil='foto-kompres.jpg';
+drop.onclick=()=>file.click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('aktif')};
+drop.ondragleave=()=>drop.classList.remove('aktif');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('aktif');
+  if(e.dataTransfer.files[0])pilih(e.dataTransfer.files[0])};
+file.onchange=()=>{if(file.files[0])pilih(file.files[0])};
+function formatKB(b){return b>=1048576?(b/1048576).toFixed(2)+' MB':Math.round(b/1024)+' KB'}
+function pilih(f){
+  berkas=f;proses.disabled=false;hasil.style.display='none';
+  drop.querySelector('p').innerHTML='<b>'+f.name+'</b><br>'+formatKB(f.size)+' — ketuk untuk ganti foto';
+}
+proses.onclick=()=>{
+  if(!berkas)return;
+  proses.disabled=true;proses.textContent='Memproses...';
+  const img=new Image();
+  img.onload=async()=>{
+    URL.revokeObjectURL(img.src);
+    const maks=parseInt(document.getElementById('lebar').value);
+    let w=img.naturalWidth,h=img.naturalHeight;
+    if(maks&&w>maks){h=Math.round(h*maks/w);w=maks}
+    const target=parseInt(document.getElementById('target').value)*1024;
+    let blob=null;
+    for(let skala=1;skala>=0.3;skala-=0.15){
+      const c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(w*skala));c.height=Math.max(1,Math.round(h*skala));
+      const ctx=c.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0,c.width,c.height);
+      for(let q=0.92;q>=0.3;q-=0.08){
+        blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+        if(!target||blob.size<=target)break;
+      }
+      if(!target||blob.size<=target)break;
+    }
+    blobHasil=blob;
+    namaHasil=berkas.name.replace(/\.[^.]+$/,'')+'-kompres.jpg';
+    document.getElementById('pratinjau').src=URL.createObjectURL(blob);
+    document.getElementById('sebelum').textContent=formatKB(berkas.size);
+    document.getElementById('sesudah').textContent=formatKB(blob.size);
+    document.getElementById('hemat').textContent=
+      Math.max(0,Math.round((1-blob.size/berkas.size)*100))+'%';
+    hasil.style.display='block';
+    proses.disabled=false;proses.textContent='Kompres Foto';
+    hasil.scrollIntoView({behavior:'smooth'});
+  };
+  img.src=URL.createObjectURL(berkas);
+};
+document.getElementById('unduh').onclick=()=>{
+  if(!blobHasil)return;
+  if(window.IKLAN&&IKLAN.linkHD&&!document.getElementById('unduh').dataset.iklan){
+    document.getElementById('unduh').dataset.iklan='1';
+    window.open(IKLAN.linkHD,'_blank');
+    document.getElementById('unduh').textContent='⬇ Klik Lagi Untuk Download';
+    return;
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blobHasil);a.download=namaHasil;a.click();
+};
+</script>
+</body>
+</html>
