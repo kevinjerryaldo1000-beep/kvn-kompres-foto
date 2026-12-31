@@ -62,6 +62,12 @@ footer{text-align:center;padding:26px;opacity:.55;font-size:13px;border-top:1px 
     <option value="500">Di bawah 500 KB</option>
     <option value="1000">Di bawah 1 MB</option>
   </select>
+  <label for="format">Format hasil</label>
+  <select id="format">
+    <option value="image/jpeg" selected>JPG (paling kecil)</option>
+    <option value="image/png">PNG</option>
+    <option value="image/webp">WebP</option>
+  </select>
   <label for="lebar">Lebar maksimum foto</label>
   <select id="lebar">
     <option value="0">Ukuran asli</option>
@@ -128,6 +134,8 @@ proses.onclick=()=>{
     let w=img.naturalWidth,h=img.naturalHeight;
     if(maks&&w>maks){h=Math.round(h*maks/w);w=maks}
     const target=parseInt(document.getElementById('target').value)*1024;
+    const fmt=document.getElementById('format').value;
+    const ext=fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg';
     let blob=null;
     for(let skala=1;skala>=0.3;skala-=0.15){
       const c=document.createElement('canvas');
@@ -136,13 +144,13 @@ proses.onclick=()=>{
       ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
       ctx.drawImage(img,0,0,c.width,c.height);
       for(let q=0.92;q>=0.3;q-=0.08){
-        blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+        blob=await new Promise(r=>c.toBlob(r,fmt,q));
         if(!target||blob.size<=target)break;
       }
       if(!target||blob.size<=target)break;
     }
     blobHasil=blob;
-    namaHasil=berkas.name.replace(/\.[^.]+$/,'')+'-kompres.jpg';
+    namaHasil=berkas.name.replace(/\.[^.]+$/,'')+'-kompres.'+ext;
     document.getElementById('pratinjau').src=URL.createObjectURL(blob);
     document.getElementById('sebelum').textContent=formatKB(berkas.size);
     document.getElementById('sesudah').textContent=formatKB(blob.size);
